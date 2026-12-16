@@ -3,15 +3,18 @@ import kotlin.io.path.readText
 import kotlin.reflect.full.declaredMemberFunctions
 
 fun main() {
-    (1..25).mapNotNull { day ->
-        try {
-            val dayObj = Class.forName("year2015.Day$day", false, object{}.javaClass.classLoader).kotlin.objectInstance ?: return@mapNotNull null
+    (2015..2026).forEach { year ->
+        (1..25).forEach { day ->
+            try {
+                val dayObj = Class.forName("year$year.Day$day", false, object {}.javaClass.classLoader).kotlin.objectInstance ?: return@forEach
 
-            printAll(day, dayObj::class.declaredMemberFunctions
-                .filter { it.name.startsWith("part") }
-                .map { i -> i.call(dayObj) }
-            )
-        } catch (_: ClassNotFoundException) { return@mapNotNull null }
+                printAll(
+                    day, dayObj::class.declaredMemberFunctions
+                    .filter { it.name.startsWith("part") }
+                    .map { i -> i.call(dayObj) }
+                )
+            } catch (_: ClassNotFoundException) { return@forEach }
+        }
     }
 }
 
