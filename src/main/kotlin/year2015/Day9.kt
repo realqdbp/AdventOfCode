@@ -16,21 +16,17 @@ object Day9 {
         listOf("${it.first}, ${it.second}" to it.third, "${it.second}, ${it.first}" to it.third)
     }.toMap()
 
-    fun part1(): Int {
-        return locations.permutations().mapNotNull { permutation ->
-            permutation.zipWithNext { origin, destination ->
-                distances["$origin, $destination"] ?: return@mapNotNull null
-            }
-        }.minOf { it.sum() }
-    }
+    fun part1() = locations.permutations().mapNotNull { permutation ->
+        permutation.zipWithNext { origin, destination ->
+            distances["$origin, $destination"] ?: return@mapNotNull null
+        }
+    }.minOf { it.sum() }
 
-    fun part2(): Int {
-        return locations.permutations().mapNotNull { permutation ->
-            permutation.zipWithNext { origin, destination ->
-                distances["$origin, $destination"] ?: return@mapNotNull null
-            }
-        }.maxOf { it.sum() }
-    }
+    fun part2() = locations.permutations().mapNotNull { permutation ->
+        permutation.zipWithNext { origin, destination ->
+            distances["$origin, $destination"] ?: return@mapNotNull null
+        }
+    }.maxOf { it.sum() }
 
     private fun Set<String>.permutations(builtSequence: List<String> = emptyList()): Set<List<String>> =
         if (this.isEmpty()) setOf(builtSequence)
